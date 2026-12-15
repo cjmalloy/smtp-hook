@@ -33,7 +33,7 @@ your mail content.
 
 Docker (production)
 =====
-- `docker run -e WEBHOOK="http://some.hook/api" -p 25:30025 ghcr.io/cjmalloy/smtp-hook:v1.0.0`
+- `docker run -e WEBHOOK="http://some.hook/api" -p 25:30025 ghcr.io/cjmalloy/smtp-hook:v1.0.3`
 
 Native usage
 =====
