@@ -1,11 +1,13 @@
 name: Cleanup PR Caches
 on:
-  pull_request:
+  pull_request_target:
     types:
       - closed
 
 jobs:
   cleanup:
+    permissions:
+      actions: write
     runs-on: ubuntu-24.04-arm
     steps:
       - name: Cleanup
