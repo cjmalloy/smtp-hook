@@ -80,7 +80,8 @@ jobs:
           # language=JavaScript
           script: |
             const marker = '<!-- docker-publish-comment -->';
-            const body = `${marker}\nBuilt docker image: https://github.com/${{ github.repository }}/pkgs/container/${context.repo.repo}/pr-${{ github.event.number }}`;
+            const image = '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:pr-${{ github.event.number }}';
+            const body = `${marker}\nBuilt [docker image](https://github.com/${{ github.repository }}/pkgs/container/${context.repo.repo}):\n\`\`\`\ndocker pull ${image}\n\`\`\``;
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
