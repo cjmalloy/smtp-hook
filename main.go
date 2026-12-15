@@ -89,8 +89,10 @@ func main() {
 			req.SetHeader("Content-Type", "application/json")
 			for _, h := range strings.Split(*headers, ",") {
 				if h != "" {
-					parts := strings.Split(h, ":")
-					req.SetHeader(parts[0], parts[1])
+					parts := strings.SplitN(h, ":", 2)
+					if len(parts) == 2 {
+						req.SetHeader(strings.TrimSpace(parts[0]), strings.TrimSpace(parts[1]))
+					}
 				}
 			}
 			resp, err := req.SetBody(jsonData).Post(*flagWebhook)
