@@ -9,6 +9,7 @@ Dev
 ===
 - `go mod vendor`
 - `go build`
+- `go test ./...`
 
 Dev with Docker
 ==============
