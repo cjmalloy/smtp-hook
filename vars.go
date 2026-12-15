@@ -19,10 +19,6 @@ var (
 	flagDomain         = flag.String("domain", getEnvString("DOMAIN", ""), "domain for receiving mails")
 )
 
-func init() {
-	flag.Parse()
-}
-
 func getEnvString(key, fallback string) string {
 	if value, ok := os.LookupEnv(key); ok {
 		return value
